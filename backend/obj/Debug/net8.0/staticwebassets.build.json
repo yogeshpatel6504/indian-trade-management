@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "grWec5aJOtWji28W4IEInAW0EeiAhaupY3RyTk1RbLY=",
+  "Source": "DhanProxyApi",
+  "BasePath": "_content/DhanProxyApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

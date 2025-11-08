@@ -1,0 +1,43 @@
+{
+  "trades": [
+    {
+      "id": "t_demo1",
+      "symbol": "RELIANCE",
+      "type": "BUY",
+      "qty": 10,
+      "price": 2450,
+      "pl": 150,
+      "notes": "Demo buy",
+      "date": "2025-11-03T00:00:00.000Z"
+    },
+    {
+      "id": "t_demo2",
+      "symbol": "TCS",
+      "type": "SELL",
+      "qty": 5,
+      "price": 3200,
+      "pl": -50,
+      "notes": "Demo sell",
+      "date": "2025-11-03T00:00:00.000Z"
+    }
+  ],
+  "research": [
+    {
+      "id": "r_demo",
+      "title": "Nifty range",
+      "body": "Demo note",
+      "tag": "technical",
+      "kv": {
+        "view": "neutral"
+      },
+      "date": "2025-11-03T00:00:00.000Z"
+    }
+  ],
+  "kv": {
+    "view": "neutral"
+  },
+  "settings": {
+    "cookiePrefix": "itm_",
+    "autosaveResearch": false
+  }
+}

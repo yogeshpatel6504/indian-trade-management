@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indian Trade Management</title>
+  <link rel="stylesheet" href="assets/css/global.css">
+  <!-- Tailwind via CDN for quick styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-900 text-slate-200">
+  <div class="min-h-screen flex">
+    <aside class="w-72 p-6 border-r border-slate-700">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold">IN</div>
+        <div>
+          <div class="text-lg font-semibold">India TradeMgr</div>
+          <div class="text-xs text-slate-400">NSE / BSE — Static demo</div>
+        </div>
+      </div>
+
+      <nav class="space-y-1">
+        <button class="w-full text-left px-3 py-2 rounded hover:bg-slate-800 nav-btn" data-page="dashboard">Dashboard</button>
+        <button class="w-full text-left px-3 py-2 rounded hover:bg-slate-800 nav-btn" data-page="trades">Trades</button>
+        <button class="w-full text-left px-3 py-2 rounded hover:bg-slate-800 nav-btn" data-page="research">Research</button>
+        <button class="w-full text-left px-3 py-2 rounded hover:bg-slate-800 nav-btn" data-page="masterlogs">Master Logs</button>
+        <button class="w-full text-left px-3 py-2 rounded hover:bg-slate-800 nav-btn" data-page="analysis">Trader Analysis</button>
+        <button class="w-full text-left px-3 py-2 rounded hover:bg-slate-800 nav-btn" data-page="settings">Settings</button>
+      </nav>
+
+      <div class="mt-6 text-xs text-slate-400">
+        Data saved to <span class="font-medium">cookies</span> (localStorage fallback)
+      </div>
+    </aside>
+
+    <main class="flex-1 p-6">
+      <header class="flex items-center justify-between mb-6">
+        <div>
+          <h1 id="pageTitle" class="text-2xl font-bold">Dashboard</h1>
+          <p id="pageSubtitle" class="text-slate-400 text-sm">Overview</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-sm text-slate-400">Today: <span id="todayDate"></span></div>
+          <button id="exportBtn" class="px-3 py-2 rounded bg-indigo-600 hover:bg-indigo-500">Export JSON</button>
+        </div>
+      </header>
+
+      <div id="app"><!-- pages loaded here --></div>
+
+      <!-- shared modals -->
+      <div id="tradeModal" class="fixed inset-0 hidden items-center justify-center z-50">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative w-2/5 p-6 rounded-lg bg-slate-800 z-10">
+          <h3 class="font-semibold mb-3">Add / Edit Trade</h3>
+          <form id="tradeForm" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <input required id="tSymbol" placeholder="Symbol (e.g. RELIANCE)" class="p-2 rounded bg-slate-700 w-full" />
+              <select id="tType" class="p-2 rounded bg-slate-700 w-full"><option>BUY</option><option>SELL</option></select>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <input required id="tQty" type="number" placeholder="Qty" class="p-2 rounded bg-slate-700" />
+              <input required id="tPrice" type="number" placeholder="Price" class="p-2 rounded bg-slate-700" />
+              <input id="tPL" type="number" placeholder="P/L" class="p-2 rounded bg-slate-700" />
+            </div>
+            <textarea id="tNotes" rows="2" placeholder="Notes" class="w-full p-2 rounded bg-slate-700"></textarea>
+            <div class="flex items-center gap-2">
+              <button class="px-3 py-2 rounded bg-indigo-600" type="submit">Save</button>
+              <button type="button" id="closeTradeModal" class="px-3 py-2 rounded bg-slate-700">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- scripts: utils first, then modules, then main -->
+  <script src="assets/js/utils/cookies.js"></script>
+  <script src="assets/js/utils/helpers.js"></script>
+
+  <script src="assets/js/modules/dashboard.js"></script>
+  <script src="assets/js/modules/trades.js"></script>
+  <script src="assets/js/modules/research.js"></script>
+  <script src="assets/js/modules/masterlogs.js"></script>
+  <script src="assets/js/modules/analysis.js"></script>
+  <script src="assets/js/modules/settings.js"></script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
